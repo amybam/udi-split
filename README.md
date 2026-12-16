@@ -61,3 +61,8 @@ repeated runs to within 0.002; single-point values (including the probes A, B, C
 | Oslo | `NOR_AK_Oslo.AP-Gardermoen.013840_TMYx.2009-2023.epw` | Climate.OneBuilding.Org (TMYx) |
 
 Weather files remain under their providers' terms.
+
+## Licence
+
+The code, model inputs and results are released under the MIT licence ([`LICENSE`](LICENSE)). The weather
+files are not covered by it: they remain under their providers' terms, as above.
