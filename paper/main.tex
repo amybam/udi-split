@@ -1,0 +1,312 @@
+% Below, within, above -- manuscript template.
+% Build:  python -m udisplit paper   (renders the double-brace number tags from runs/analysis/numbers.json into
+%         runs/paper/main.tex and compiles it with tectonic). Do not compile this template directly.
+% Numbers: every result and every model input is a double-brace tag, key|format (pct, pct1, pct2, int, f1, f2, g,
+%          word); an unknown tag is an error.
+
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{doi}
+
+\setstretch{1.15}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Notation (as in the companion studies)
+\newcommand{\lx}{\,lx}
+\newcommand{\udi}{UDI}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\Tset}{\mathcal{T}}
+% Visible author-to-do box; leave in place until the section is written
+
+\title{\textbf{Below, Within, Above: Making the Direction of Daylight Failure Visible in Useful Daylight Illuminance}}
+\author{Kevin [surname]\\[2pt]
+  \small [Affiliation]\\
+  \small Corresponding author: [e-mail address]}
+\date{\small Working draft --- results are provisional and not for circulation}
+
+\begin{document}
+\maketitle
+
+% STATUS
+
+\begin{abstract}
+\noindent
+Useful Daylight Illuminance (UDI) reports, for each point, the share of analysis hours in which daylight falls within a useful band. A low score has two opposite causes, too little light and too much, and the single number does not distinguish between them. This paper adapts UDI by keeping the hours below and above the band as separate shares, so that each point carries three shares that sum to one, and by drawing them as one barycentric colour on the plan. The representation was applied to a skylit test room with {{n_points|int}} points and {{n_hours|int}} analysis hours, simulated in Radiance for {{n_glass_steps|word}} glass transmittances in {{n_climates|word}} climates ({{climate_names}}) and evaluated against {{n_bands|word}} useful bands, including a conservation band of {{band_lo|g}}--{{band_hi|g}}\lx{}. Of the point pairs that UDI rated as equal, between {{range.ref_ambiguity_rate.lo|pct}} ({{range.ref_ambiguity_rate.lo_name}}) and {{range.ref_ambiguity_rate.hi|pct}} ({{range.ref_ambiguity_rate.hi_name}}) failed in opposite directions. Across a fine sweep of glass transmittance, the floor's within share changed by no more than {{range.sweep_within_abs_change.hi|pct1}} of the analysis hours in any climate, while the shares below and above moved in opposite directions. The band also decided the verdict: in {{name}}, {{bands.udi_current.share_points_fine|pct}} of points were fine under {{bands.udi_current.lo|g}}--{{bands.udi_current.hi|g}}\lx{}, against {{bands.museum.share_points_fine|pct}} under the conservation band. The results indicate that a UDI score should not be read without the direction of its failures, and that the split adds most where failures in both directions are common.
+\end{abstract}
+
+\noindent\textbf{Keywords:} useful daylight illuminance; climate-based daylight modelling; daylight metrics; visualisation; museum lighting
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+The split described here was developed independently in daylighting practice. A UDI map of a top-lit space showed where the useful share was low, but not which of those areas were too dark and which too bright, and the two called for opposite design responses. This paper examines the resulting representation and sets it against earlier work with which it turned out to share ground.
+
+Climate-based daylight modelling evaluates a space from illuminances computed hour by hour over a year of weather data, rather than from a single overcast-sky ratio \citep{reinhart2006}. Useful Daylight Illuminance (UDI) was proposed as one such measure. For each point it reports the share of hours in which illuminance lies within a range considered useful, originally 100--2000\lx{} \citep{nabil2005,nabil2006}. The hours outside the range are counted as well, as hours in which daylight fell short of the lower limit or exceeded the upper one \citep{reinhart2006}. Later work raised the upper limit to 3000\lx{} and divided the useful range at 300\lx{} into supplementary and autonomous parts \citep{mardaljevic2012}.
+
+In practice, the useful share is usually reported on its own, or the shares below and above are drawn as separate maps. A low UDI score therefore has two opposite causes. A point that is within the band for less than half of its hours may spend the remainder in too little light or in too much, and the remedies differ: more glazing in one case, shading or lower transmittance in the other. The single number does not say which applies. Where the band is narrow, as in conservation lighting, the two failures also carry different risks. Hours above the band add to the cumulative light exposure of the objects \citep{cie157}, whereas hours below it reduce visibility.
+
+Visual summaries of annual daylight have addressed a related problem in the time domain. \citet{kleindienst2008} introduced temporal maps, in which each cell represents one time of day on one day of the year, and drew separate maps for conditions in range, too high and too low. \citet{kleindienst2012} combined these into a single triangular colour scale: yellow where the goal is met, blue where illuminance is too low and red where it is too high, with mixed colours such as purple where part of an area is too bright and part too dark. They describe their area-based illuminance metric as conceptually similar to UDI. The scale was applied to temporal maps, in which each cell summarises an area at one time; the plan was shown separately, as renderings.
+
+This paper adapts that scale to the plan. Each point summarises its year as three shares, below, within and above the band, that sum to one, and the plan is coloured by their mix. The shares themselves are not new. The contribution lies in reading them together on a single map and in measuring how often UDI rates two points as equal while they fail in opposite directions. The specific aims were to determine:
+\begin{enumerate}\itemsep0pt
+  \item how often UDI rates two points as equal while they fail in opposite directions;
+  \item whether the split changes the reading of a design sweep that UDI reports as nearly flat;
+  \item how far the choice of band decides the verdict;
+  \item how the spatial view of the split relates to the temporal view of \citet{kleindienst2012}; and
+  \item whether these readings hold across climates.
+\end{enumerate}
+\secref{sec:method} defines the split and describes the test room, \secref{sec:results} reports the results for each aim, and \secref{sec:discussion} discusses them.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Method}\label{sec:method}
+
+\subsection{The split}\label{sec:split}
+
+Let $E(p,t)$ be the illuminance at point $p$ in hour $t$, $\Tset$ the set of analysis hours and $[L, U]$ the useful band. The split of point $p$ is
+\begin{align}
+  b(p) &= \frac{\left|\{t \in \Tset : E(p,t) < L\}\right|}{|\Tset|}, \label{eq:below}\\
+  w(p) &= \frac{\left|\{t \in \Tset : L \le E(p,t) \le U\}\right|}{|\Tset|}, \label{eq:within}\\
+  a(p) &= \frac{\left|\{t \in \Tset : E(p,t) > U\}\right|}{|\Tset|}, \label{eq:above}
+\end{align}
+where $b$, $w$ and $a$ are the shares of analysis hours below, within and above the band, and $b + w + a = 1$. Both limits are inclusive, so $w(p)$ is UDI for the band $[L, U]$. A point is counted as \emph{fine} when $w(p) \ge {{model.dominant_threshold|f2}}$.
+
+Each point is drawn in the colour
+\begin{equation}
+  \mathbf{c}(p) = b(p)\,\mathbf{c}_\mathrm{b} + w(p)\,\mathbf{c}_\mathrm{w} + a(p)\,\mathbf{c}_\mathrm{a}, \label{eq:colour}
+\end{equation}
+where the corner colours are cyan, $\mathbf{c}_\mathrm{b} = (0, 1, 1)$, white, $\mathbf{c}_\mathrm{w} = (1, 1, 1)$, and red, $\mathbf{c}_\mathrm{a} = (1, 0, 0)$, blended linearly in display sRGB (\figref{fig:key}).
+A point's colour therefore follows its position in the triangle of \figref{fig:key}. One consequence of blending in sRGB is that a point with no hours within the band and equal shares below and above appears mid-grey, where \citet{kleindienst2012} use purple.
+
+The direction of failure is summarised by the balance
+\begin{equation}
+  \beta(p) = \frac{a(p) - b(p)}{a(p) + b(p)}, \label{eq:balance}
+\end{equation}
+which runs from $-1$, when every hour outside the band is below it, to $+1$, when every such hour is above it. It is undefined when $w(p) = 1$.
+
+\subsection{Ambiguity rate}\label{sec:ambiguity}
+
+UDI rates two points $i$ and $j$ as equal when $|w_i - w_j| \le \delta_w$. The ambiguity rate is the share of those pairs that fail in opposite directions:
+\begin{equation}
+  R_\mathrm{amb} = \frac{\left|\{(i,j) : |w_i - w_j| \le \delta_w,\ |\beta_i - \beta_j| \ge \delta_\beta\}\right|}{\left|\{(i,j) : |w_i - w_j| \le \delta_w\}\right|}, \label{eq:ambiguity}
+\end{equation}
+with $\delta_w = {{model.amb_udi_tol|f2}}$ and $\delta_\beta = {{model.amb_balance_gap|f2}}$, taken over all unordered pairs of grid points. Pairs in which either balance is undefined were excluded. A balance gap of 1.00 is reached, for example, when one point fails three times as often above the band as below it ($\beta = 0.5$) and the other three times as often below as above ($\beta = -0.5$).
+
+The same hourly data were also aggregated the other way, over space at each hour. For each analysis hour, the shares of grid points below, within and above the band were computed and coloured by \eqref{eq:colour}. This is the area-based temporal view of \citet{kleindienst2012}, drawn in the colours of the split.
+
+\subsection{Test room and simulation}\label{sec:room}
+
+The representation was tested in a rectangular room, {{model.width|g}}\,m wide, {{model.length|g}}\,m long and {{model.height|g}}\,m high, lit by {{model.n_skylights|word}} square skylights of {{model.skylight_w|g}}\,$\times$\,{{model.skylight_l|g}}\,m on its long centre line, each set in a well {{model.well_depth|g}}\,m deep with the glazing at the top (skylight-to-floor ratio {{skylight_ratio|pct1}}).
+The room is a generic top-lit space, not a model of any particular building. All surfaces were grey and diffuse (\tabref{tab:model}). Illuminance was computed on a horizontal grid at {{model.grid_spacing|g}}\,m spacing, {{model.grid_height|g}}\,m above the floor ({{n_points|int}} points), and at three probes: A beneath the central skylight, B between two skylights and C in a corner.
+
+\begin{table}[tbp]
+\centering
+\caption{Model inputs. Lengths in metres; probe positions measured from one corner across ($x$) and along ($y$) the room. Radiance parameters not listed were left at their defaults.}\label{tab:model}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Item & Value \\
+\midrule
+Room (width $\times$ length $\times$ height) & {{model.width|g}} $\times$ {{model.length|g}} $\times$ {{model.height|g}} \\
+Skylights & {{model.n_skylights|int}}, each {{model.skylight_w|g}} $\times$ {{model.skylight_l|g}}; well depth {{model.well_depth|g}}; skylight-to-floor ratio {{skylight_ratio|pct1}} \\
+Reflectance & floor {{model.refl.floor|f2}}, walls {{model.refl.walls|f2}}, ceiling {{model.refl.ceiling|f2}}, well {{model.refl.well|f2}} \\
+Glazing & Radiance \texttt{glass}; normal-incidence visible transmittance varied (\secref{sec:room}) \\
+Sensor grid & {{model.grid_spacing|g}} spacing at {{model.grid_height|g}} above the floor; {{n_points|int}} points \\
+Probes ($x$, $y$) & A ({{model.probes.A.x|g}}, {{model.probes.A.y|g}}); B ({{model.probes.B.x|g}}, {{model.probes.B.y|g}}); C ({{model.probes.C.x|g}}, {{model.probes.C.y|g}}) \\
+Weather & {{climate_names}}; typical-year files (\tabref{tab:climates}) \\
+Analysis hours & {{model.analysis_start|int}}:00--{{model.analysis_end|int}}:00 local standard time, every day; {{n_hours|int}} hours \\
+Sky & 145 patches and ground; sun traced separately \\
+Total coefficients & \texttt{-ab} {{model.rad_total.ab|g}}, \texttt{-ad} {{model.rad_total.ad|g}}, \texttt{-lw} {{model.rad_total.lw|g}}, \texttt{-aa} {{model.rad_total.aa|g}} \\
+Direct-only coefficients & \texttt{-ab} {{model.rad_direct_sky.ab|g}}, \texttt{-ad} {{model.rad_direct_sky.ad|g}}, \texttt{-lw} {{model.rad_direct_sky.lw|g}}, \texttt{-aa} {{model.rad_direct_sky.aa|g}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hourly illuminances were computed in Radiance \citep{ward1994} through the pyradiance package \citep{pyradiance}, using daylight coefficients \citep{tregenza1983}. Coefficients for the 145 sky patches and the ground were computed with \texttt{rcontrib}, and hourly sky radiances were generated from each weather file with \texttt{gendaymtx}. The coefficients depend only on the room and the glass, so they were ray-traced once for each glass transmittance and applied to every climate; only the sky radiances and the explicit sun differ between climates. The direct sun was removed from the sky patches and traced separately as an explicit source for each hour:
+\begin{equation}
+  E = 179\,\big(\mathbf{C}_\mathrm{t}\,\mathbf{s} - \mathbf{C}_\mathrm{d}\,\mathbf{s}_\mathrm{sun}\big) + E_\mathrm{sun}, \label{eq:dc}
+\end{equation}
+where $\mathbf{C}_\mathrm{t}$ holds the total coefficients, $\mathbf{C}_\mathrm{d}$ the direct-only coefficients computed in a scene with black surfaces, $\mathbf{s}$ the hourly patch radiances including the sun, $\mathbf{s}_\mathrm{sun}$ their sun-only part, and $E_\mathrm{sun}$ the illuminance from the explicit sun. The factor 179\,lm/W converts irradiance to illuminance. The glazing was modelled as Radiance \texttt{glass}, with transmissivity derived from the normal-incidence transmittance. The ambient parameters (\tabref{tab:model}) were checked against a higher-accuracy setting before the runs: whole-floor shares agreed within the tolerance set in advance, but single-point shares did not (\secref{sec:limitations}).
+
+The analysis covered {{model.analysis_start|int}}:00--{{model.analysis_end|int}}:00 local standard time on every day of the year, {{n_hours|int}} hours in all.
+The room was evaluated in the {{n_climates|word}} climates used in the companion studies of this series: {{climate_names}}, from {{range.lat.lo|f1}} to {{range.lat.hi|f1}}\textdegree{}\,N (\tabref{tab:climates}). Typical-year weather files were used: TMY3 for Phoenix and San Francisco \citep{energyplusweather} and TMYx 2009--2023 for Singapore and Oslo \citep{onebuilding}. {{name}} served as the reference climate for the single-climate figures and the headline numbers.
+The room was not rotated between climates.
+
+\begin{table}[tbp]
+\centering
+\caption{Whole-floor results by climate, museum band. Reference: shares at the reference glass. Ambiguity: \eqref{eq:ambiguity} at the reference glass. Sweep: within share at the first and last steps of the fine sweep. Contrast: shares at the contrast glass.}\label{tab:climates}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcrcc@{}}
+\toprule
+Climate & Latitude & Reference & Ambiguity & Sweep (within) & Contrast \\
+ & (\textdegree N) & below / within / above & & first $\rightarrow$ last & below / within / above \\
+\midrule
+{{climates.SIN.name}} & {{climates.SIN.lat|f1}} & {{climates.SIN.ref_below|pct}} / {{climates.SIN.ref_within|pct}} / {{climates.SIN.ref_above|pct}} & {{climates.SIN.ref_ambiguity_rate|pct}} & {{climates.SIN.sweep_within_first|pct1}} $\rightarrow$ {{climates.SIN.sweep_within_last|pct1}} & {{climates.SIN.low_below|pct}} / {{climates.SIN.low_within|pct}} / {{climates.SIN.low_above|pct}} \\
+{{climates.PHX.name}} & {{climates.PHX.lat|f1}} & {{climates.PHX.ref_below|pct}} / {{climates.PHX.ref_within|pct}} / {{climates.PHX.ref_above|pct}} & {{climates.PHX.ref_ambiguity_rate|pct}} & {{climates.PHX.sweep_within_first|pct1}} $\rightarrow$ {{climates.PHX.sweep_within_last|pct1}} & {{climates.PHX.low_below|pct}} / {{climates.PHX.low_within|pct}} / {{climates.PHX.low_above|pct}} \\
+{{climates.SFO.name}} & {{climates.SFO.lat|f1}} & {{climates.SFO.ref_below|pct}} / {{climates.SFO.ref_within|pct}} / {{climates.SFO.ref_above|pct}} & {{climates.SFO.ref_ambiguity_rate|pct}} & {{climates.SFO.sweep_within_first|pct1}} $\rightarrow$ {{climates.SFO.sweep_within_last|pct1}} & {{climates.SFO.low_below|pct}} / {{climates.SFO.low_within|pct}} / {{climates.SFO.low_above|pct}} \\
+{{climates.OSL.name}} & {{climates.OSL.lat|f1}} & {{climates.OSL.ref_below|pct}} / {{climates.OSL.ref_within|pct}} / {{climates.OSL.ref_above|pct}} & {{climates.OSL.ref_ambiguity_rate|pct}} & {{climates.OSL.sweep_within_first|pct1}} $\rightarrow$ {{climates.OSL.sweep_within_last|pct1}} & {{climates.OSL.low_below|pct}} / {{climates.OSL.low_within|pct}} / {{climates.OSL.low_above|pct}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two experiments were run. In the first, the glass transmittance took {{n_glass_steps|word}} values: a fine sweep of {{n_sweep_fine|word}} steps from {{sweep_T_first|pct2}} to {{sweep_T_last|pct2}}, of the size a designer might use to tune a glazing specification, a reference value of {{glass_ref|pct}} and a contrast case of {{glass_low|pct}}. In the second, the split at the reference glass was evaluated for the {{n_bands|word}} bands listed in \tabref{tab:bands}.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+Sections~\ref{sec:two-failures}--\ref{sec:space-time} report the reference climate, {{name}}; \secref{sec:climates} compares the {{n_climates|word}} climates.
+
+\subsection{One number, two failures}\label{sec:two-failures}
+
+In {{name}}, at {{glass_ref|pct}} glass, the floor spent {{ref_below|pct}} of its analysis hours below the band, {{ref_within|pct}} within it and {{ref_above|pct}} above it. On the UDI map (\figref{fig:udi-vs-split}, left), the strip beneath the skylights and the perimeter of the room both appear as low scores. The split separates them (\figref{fig:udi-vs-split}, right): the strip is red, because its hours outside the band lie above it, and the perimeter is cyan, because they lie below it. % re-check this reading against the final figure
+Probe A, beneath a skylight, was within the band for {{probes.A.within|pct}} of the hours and above it for {{probes.A.above|pct}}. Probe C, in a corner, was within the band for {{probes.C.within|pct}} of the hours and below it for {{probes.C.below|pct}}. UDI gives both probes a low score; the split places them on different edges of the triangle (\figref{fig:key}).
+
+The triangle view (\figref{fig:simplex}) shows the same separation for every grid point. Of the {{ref_udi_equal_pairs|int}} pairs of grid points whose UDI differed by no more than {{model.amb_udi_tol|f2}}, {{ref_ambiguity_rate|pct}} failed in opposite directions in the sense of \eqref{eq:ambiguity}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.42\linewidth]{figures/F1_ternary_key.pdf}
+\caption{Colour key. Each corner is one class: cyan, all analysis hours below the band; white, all within; red, all above. A point's colour is the mix of the three in proportion to its shares (Equation~\ref{eq:colour}). The labelled markers are probes A, B and C at the reference glass in {{name}}.}\label{fig:key}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/F3_udi_vs_split.pdf}
+\caption{The test room in plan at the reference glass, {{name}}. Left: UDI for the {{band_lo|g}}--{{band_hi|g}}\lx{} band, from black (0) to white (1). Right: the split, coloured with the key of \figref{fig:key}. Dashed squares mark the skylights; circles mark probes A, B and C.}\label{fig:udi-vs-split}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/F4_simplex_points.pdf}
+\caption{Every grid point placed in the triangle by its shares, at the reference glass (left) and the contrast glass (right), {{name}}. Corners are all hours below (bottom left), within (top) and above (bottom right). Panel titles give the floor's mean shares.}\label{fig:simplex}
+\end{figure}
+
+\subsection{A sweep that UDI reports as nearly flat}\label{sec:sweep}
+
+Across the {{n_sweep_fine|word}} steps of the fine sweep, from {{sweep_T_first|pct2}} to {{sweep_T_last|pct2}} glass, the floor's within share changed from {{sweep_within_first|pct1}} to {{sweep_within_last|pct1}} (\figref{fig:sweep}). Over the same steps, the below share fell from {{sweep_below_first|pct1}} to {{sweep_below_last|pct1}} and the above share rose from {{sweep_above_first|pct1}} to {{sweep_above_last|pct1}}. At the contrast glass of {{glass_low|pct}}, the floor was {{low_below|pct}} below the band, {{low_within|pct}} within it and {{low_above|pct}} above it.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/F5_glass_sweep.pdf}
+\caption{Whole-floor split for each glass transmittance, {{name}}. Bars show the shares of floor-hours below (cyan), within (white, value printed) and above (red) the {{band_lo|g}}--{{band_hi|g}}\lx{} band. Asterisks mark the steps of the fine sweep.}\label{fig:sweep}
+\end{figure}
+
+\subsection{The band decides the verdict}\label{sec:bands}
+
+\tabref{tab:bands} gives the whole-floor split at the reference glass for each band. With the museum band of {{bands.museum.lo|g}}--{{bands.museum.hi|g}}\lx{}, {{bands.museum.share_points_fine|pct}} of grid points were fine. With {{bands.udi_current.lo|g}}--{{bands.udi_current.hi|g}}\lx{}, the mean within share rose to {{bands.udi_current.within|pct}} and {{bands.udi_current.share_points_fine|pct}} of points were fine. With {{bands.sensitive_objects.lo|g}}--{{bands.sensitive_objects.hi|g}}\lx{}, the same room spent {{bands.sensitive_objects.above|pct}} of its floor-hours above the band (\figref{fig:bands}).
+
+\begin{table}[tbp]
+\centering
+\caption{Whole-floor split at the reference glass for each band, {{name}}. Fine: share of grid points within the band for at least half of the analysis hours.}\label{tab:bands}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Band & Range (lx) & Below & Within & Above & Fine \\
+\midrule
+Museum (study band) & {{bands.museum.lo|g}}--{{bands.museum.hi|g}} & {{bands.museum.below|pct}} & {{bands.museum.within|pct}} & {{bands.museum.above|pct}} & {{bands.museum.share_points_fine|pct}} \\
+UDI, original & {{bands.udi_classic.lo|g}}--{{bands.udi_classic.hi|g}} & {{bands.udi_classic.below|pct}} & {{bands.udi_classic.within|pct}} & {{bands.udi_classic.above|pct}} & {{bands.udi_classic.share_points_fine|pct}} \\
+UDI, revised & {{bands.udi_current.lo|g}}--{{bands.udi_current.hi|g}} & {{bands.udi_current.below|pct}} & {{bands.udi_current.within|pct}} & {{bands.udi_current.above|pct}} & {{bands.udi_current.share_points_fine|pct}} \\
+Office task & {{bands.office_sda.lo|g}}--{{bands.office_sda.hi|g}} & {{bands.office_sda.below|pct}} & {{bands.office_sda.within|pct}} & {{bands.office_sda.above|pct}} & {{bands.office_sda.share_points_fine|pct}} \\
+Light-sensitive objects & {{bands.sensitive_objects.lo|g}}--{{bands.sensitive_objects.hi|g}} & {{bands.sensitive_objects.below|pct}} & {{bands.sensitive_objects.within|pct}} & {{bands.sensitive_objects.above|pct}} & {{bands.sensitive_objects.share_points_fine|pct}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/F6_band_sensitivity.pdf}
+\caption{The split at the reference glass in {{name}} under each band of \tabref{tab:bands}, coloured with the key of \figref{fig:key}. Panel titles give the band and the floor's mean shares below, within and above.}\label{fig:bands}
+\end{figure}
+
+\subsection{Space and time}\label{sec:space-time}
+
+\figref{fig:probe-years} shows each probe's year hour by hour, coloured by the class of each hour. \figref{fig:area-temporal} aggregates the floor the other way: each cell is one analysis hour, coloured by the shares of grid points below, within and above the band. The plan of \figref{fig:udi-vs-split} and the temporal map of \figref{fig:area-temporal} are two summaries of the same {{n_points|int}}\,$\times$\,{{n_hours|int}} illuminances.
+
+In {{name}}, probe A was above the band through the middle of the analysis window for most of the year, and within it mainly in winter and in the first and last analysis hours (\figref{fig:probe-years}). Probe B was within the band in most hours. Its hours above the band fell mainly in the late morning from spring to autumn, probably when the sun patch from the nearest skylight crossed it. Probe C was below the band in most hours and reached it mainly around midday in the summer half of the year. The temporal map (\figref{fig:area-temporal}) shows the floor leaning towards above from spring to autumn before about 14:00, and towards below in winter and in the last analysis hour. The analysis window is fixed in local standard time and need not be centred on solar noon, which may explain why the last hour leans further towards below than the first.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/F7_probe_years.pdf}
+\caption{Year of each probe at the reference glass in {{name}}, hour by hour (columns: hour of day; rows: day of year). Each cell is coloured by its class: cyan below, white within, red above the band. Dark grey marks hours with zero illuminance. Vertical lines bound the analysis hours.}\label{fig:probe-years}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.4\linewidth]{figures/F8_area_temporal.pdf}
+\caption{Temporal map of the whole floor at the reference glass in {{name}}, for the analysis hours only (columns: hour of day; rows: day of year). Each cell is coloured with the key of \figref{fig:key} by the shares of grid points below, within and above the band in that hour.}\label{fig:area-temporal}
+\end{figure}
+
+\subsection{Climate}\label{sec:climates}
+
+\tabref{tab:climates} and \figref{fig:climates} repeat the main results in each climate, from the same ray-traced coefficients. At the reference glass, the floor's within share ranged from {{range.ref_within.lo|pct}} in {{range.ref_within.lo_name}} to {{range.ref_within.hi|pct}} in {{range.ref_within.hi_name}}. Its above share ranged from {{range.ref_above.lo|pct}} in {{range.ref_above.lo_name}} to {{range.ref_above.hi|pct}} in {{range.ref_above.hi_name}}, and its below share from {{range.ref_below.lo|pct}} in {{range.ref_below.lo_name}} to {{range.ref_below.hi|pct}} in {{range.ref_below.hi_name}}. The ambiguity rate ranged from {{range.ref_ambiguity_rate.lo|pct}} in {{range.ref_ambiguity_rate.lo_name}} to {{range.ref_ambiguity_rate.hi|pct}} in {{range.ref_ambiguity_rate.hi_name}}. In no climate did the floor's within share change by more than {{range.sweep_within_abs_change.hi|pct1}} of the analysis hours across the fine sweep. Where the floor was rarely above the band, as in {{range.ref_above.lo_name}} ({{range.ref_above.lo|pct}} of floor-hours at the reference glass), few points failed in that direction, and the ambiguity rate fell to {{range.ref_ambiguity_rate.lo|pct}} ({{range.ref_ambiguity_rate.lo_name}}).
+
+The plan pattern was the same in kind in the three lower-latitude climates: red beneath and between the skylights, cyan along the walls and in the corners, and white in between (\figref{fig:climates}). The red area was largest in {{range.ref_above.hi_name}}. In {{range.lat.hi_name}}, the highest latitude, cyan covered most of the floor, and the points beneath the skylights appeared grey rather than red because their hours outside the band were divided between below and above. Probe A there spent {{climates.OSL.probes.A.below|pct}} of its hours below the band and {{climates.OSL.probes.A.above|pct}} above it.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/F9_climates.pdf}
+\caption{The split at the reference glass in each climate, coloured with the key of \figref{fig:key}. All panels use the same ray-traced coefficients and differ only in sky and sun. Panel titles give the climate, its latitude and the floor's mean shares below, within and above.}\label{fig:climates}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+
+The split changes what a designer reads from the same simulation. On the UDI map of the reference climate, the strip beneath the skylights and the perimeter of the room both scored low. The split showed that the first was too bright and the second too dark, and these call for opposite responses: diffusing or shading the skylights in one case, and admitting or redistributing more daylight in the other. Of the point pairs that UDI rated as equal, up to {{range.ref_ambiguity_rate.hi|pct}} failed in opposite directions. The rate depended on climate. Where the floor was rarely above the band, as in {{range.ref_above.lo_name}}, nearly every failure pointed the same way, and the rate fell to {{range.ref_ambiguity_rate.lo|pct}}. The split therefore adds most where failures in both directions are common.
+
+With a conservation band, the two failures carry different risks. Hours above the band add to the light exposure of the objects \citep{cie157}, whereas hours below it reduce visibility. Across the fine glass sweep, the within share changed by no more than {{range.sweep_within_abs_change.hi|pct1}} of the hours in any climate, so UDI would rate the options as nearly equivalent. The split shows that they are not. In {{name}}, the below share fell from {{sweep_below_first|pct1}} to {{sweep_below_last|pct1}} and the above share rose from {{sweep_above_first|pct1}} to {{sweep_above_last|pct1}}: in effect, more glass traded visibility for exposure. Where exposure is the main concern, that trade is the decision, and the within share alone hides it.
+
+The verdict also depended on the band. In {{name}}, {{bands.museum.share_points_fine|pct}} of points were fine under the conservation band and {{bands.udi_current.share_points_fine|pct}} under {{bands.udi_current.lo|g}}--{{bands.udi_current.hi|g}}\lx{}. Under {{bands.sensitive_objects.lo|g}}--{{bands.sensitive_objects.hi|g}}\lx{}, the same room spent {{bands.sensitive_objects.above|pct}} of its floor-hours above the band. A UDI score is therefore a statement about a band as much as about a design. The split shows on which side of the band a design falls when the band changes.
+
+The plan and the temporal map answer different questions from the same hourly data: where the floor fails, and when. The temporal map of \citet{kleindienst2012} summarises space at each time; the split summarises time at each point. Neither replaces the other. The plan suits decisions about where to place, size or shade openings, and the temporal map suits decisions about when control is needed.
+
+Blending in sRGB has one drawback. A point that fails in both directions, with few hours within the band, appears grey, as beneath the skylights in {{range.lat.hi_name}}, and grey reads as neutral rather than as a double failure. \citet{kleindienst2012} used purple for this mix, but noted that blue and purple were hard to tell apart. A perceptual blend, or a distinct hue for mixed failure, could be tested with readers.
+
+A companion study in this series found that spatial Daylight Autonomy and an occupant-centred metric ranked design options in opposite order in a substantial share of comparisons. The ambiguity measured here is the single-metric counterpart of that finding: one number that hides which way a point fails.
+
+\subsection{Limitations}\label{sec:limitations}
+
+Several limitations qualify these findings. The room was a single generic top-lit space, so the numbers describe this room in these {{n_climates|word}} climates, not top-lit spaces in general. Single-point shares, including those of the probes, varied between repeated simulations with the same settings, whereas whole-floor shares agreed within 0.01; probe values should therefore be read as indicative. Between {{range.ref_zero_lux_share.lo|pct1}} and {{range.ref_zero_lux_share.hi|pct1}} of floor-hours came out at zero illuminance in daylight, an artefact of subtracting the sun-patch term in \eqref{eq:dc}. These hours were counted as below the band, which may overstate the below share slightly. The band was static, the analysis plane was horizontal, and glare, electric light and shading control were not modelled. Each climate was represented by a single typical year. Finally, whether readers interpret the blended colours as intended was not tested.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Conclusions}\label{sec:conclusions}
+
+This paper adapted Useful Daylight Illuminance so that one plan shows both where a space fails and in which direction. Four conclusions can be drawn.
+
+First, UDI conflated opposite failures often. Of the point pairs it rated as equal, up to {{range.ref_ambiguity_rate.hi|pct}} failed in opposite directions, and the rate fell to {{range.ref_ambiguity_rate.lo|pct}} only where nearly all failures pointed the same way.
+
+Second, a fine glass sweep that UDI reported as nearly flat, with a change of no more than {{range.sweep_within_abs_change.hi|pct1}} of the hours, moved hours from below the band to above it. Where hours above the band mean exposure, that shift is the substance of the design decision.
+
+Third, the band decided the verdict. In {{name}}, the share of fine points rose from {{bands.museum.share_points_fine|pct}} under the conservation band to {{bands.udi_current.share_points_fine|pct}} under {{bands.udi_current.lo|g}}--{{bands.udi_current.hi|g}}\lx{}.
+
+Finally, the spatial and temporal views were two readings of the same hourly data, and they answered different questions.
+
+Taken together, the numbers behind the split are not new: UDI has always counted the hours below and above its range, and the triangular key predates this work. Their value lies in the combination, one map that says at a glance where a design fails and in which direction. Whether designers make better decisions with it than with UDI alone is the question that a study with readers now needs to answer.
+
+\section*{Code and data availability}
+The simulation and analysis code, the model inputs and the numbers reported in this paper are available at \url{https://github.com/amybam/udi-split}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

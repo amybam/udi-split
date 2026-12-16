@@ -1,0 +1,941 @@
+{
+  "climate_id": "SFO",
+  "name": "San Francisco",
+  "lat": 37.62,
+  "lon": -122.4,
+  "climate": "San Francisco Intl Ap, USA (37.6 deg)",
+  "n_points": 800,
+  "n_hours": 2190,
+  "band_lo": 200,
+  "band_hi": 600,
+  "skylight_ratio": 0.0338,
+  "glass_ref": 0.78,
+  "glass_low": 0.4,
+  "ref_below": 0.18682591324200926,
+  "ref_within": 0.6137545662100462,
+  "ref_above": 0.19941952054794515,
+  "low_below": 0.5919874429223744,
+  "low_within": 0.3754788812785384,
+  "low_above": 0.032533675799086746,
+  "sweep_within_first": 0.6193304794520544,
+  "sweep_within_last": 0.6060102739726027,
+  "sweep_T_first": 0.75,
+  "sweep_T_last": 0.8125,
+  "sweep_below_first": 0.20214840182648383,
+  "sweep_below_last": 0.16946289954337904,
+  "sweep_above_first": 0.17852111872146095,
+  "sweep_above_last": 0.22452682648401825,
+  "sweep_within_abs_change": 0.013320205479451785,
+  "n_glass_steps": 8,
+  "n_sweep_fine": 6,
+  "n_bands": 5,
+  "ref_ambiguity_rate": 0.31099793905741685,
+  "ref_udi_equal_pairs": 58711,
+  "ref_zero_lux_share": 0.01190810502283105,
+  "probes": {
+    "A": {
+      "below": 0.0136986301369863,
+      "within": 0.3041095890410959,
+      "above": 0.6821917808219178
+    },
+    "B": {
+      "below": 0.0908675799086758,
+      "within": 0.7853881278538812,
+      "above": 0.12374429223744292
+    },
+    "C": {
+      "below": 0.7442922374429224,
+      "within": 0.2557077625570776,
+      "above": 0.0
+    }
+  },
+  "bands": {
+    "museum": {
+      "lo": 200,
+      "hi": 600,
+      "below": 0.18682591324200926,
+      "within": 0.6137545662100462,
+      "above": 0.19941952054794515,
+      "share_points_fine": 0.7525
+    },
+    "udi_classic": {
+      "lo": 100,
+      "hi": 2000,
+      "below": 0.052061643835616456,
+      "within": 0.9333772831050215,
+      "above": 0.014561073059360725,
+      "share_points_fine": 1.0
+    },
+    "udi_current": {
+      "lo": 100,
+      "hi": 3000,
+      "below": 0.052061643835616456,
+      "within": 0.9380764840182647,
+      "above": 0.009861872146118715,
+      "share_points_fine": 1.0
+    },
+    "office_sda": {
+      "lo": 300,
+      "hi": 3000,
+      "below": 0.36961929223744255,
+      "within": 0.6205188356164385,
+      "above": 0.009861872146118715,
+      "share_points_fine": 0.70875
+    },
+    "sensitive_objects": {
+      "lo": 50,
+      "hi": 200,
+      "below": 0.017884703196347045,
+      "within": 0.1689412100456621,
+      "above": 0.813174086757991,
+      "share_points_fine": 0.0425
+    }
+  },
+  "provisional": false,
+  "reference_climate": "SFO",
+  "n_climates": 4,
+  "climate_names": "Singapore, Phoenix, San Francisco and Oslo",
+  "climates": {
+    "SIN": {
+      "climate_id": "SIN",
+      "name": "Singapore",
+      "lat": 1.3678,
+      "lon": 103.9826,
+      "climate": "Singapore-Changi.Intl.AP, SGP (1.4 deg)",
+      "n_points": 800,
+      "n_hours": 2190,
+      "band_lo": 200,
+      "band_hi": 600,
+      "skylight_ratio": 0.0338,
+      "glass_ref": 0.78,
+      "glass_low": 0.4,
+      "ref_below": 0.09285445205479452,
+      "ref_within": 0.6269686073059355,
+      "ref_above": 0.28017694063926935,
+      "low_below": 0.4910405251141553,
+      "low_within": 0.45198287671232906,
+      "low_above": 0.05697659817351603,
+      "sweep_within_first": 0.6410519406392693,
+      "sweep_within_last": 0.6108339041095894,
+      "sweep_T_first": 0.75,
+      "sweep_T_last": 0.8125,
+      "sweep_below_first": 0.10268607305936085,
+      "sweep_below_last": 0.07942579908675801,
+      "sweep_above_first": 0.2562619863013699,
+      "sweep_above_last": 0.309740296803653,
+      "sweep_within_abs_change": 0.030218036529679915,
+      "n_glass_steps": 8,
+      "n_sweep_fine": 6,
+      "n_bands": 5,
+      "ref_ambiguity_rate": 0.25521040869007816,
+      "ref_udi_equal_pairs": 57721,
+      "ref_zero_lux_share": 0.01129566210045662,
+      "probes": {
+        "A": {
+          "below": 0.0027397260273972603,
+          "within": 0.07168949771689498,
+          "above": 0.9255707762557077
+        },
+        "B": {
+          "below": 0.015068493150684932,
+          "within": 0.8054794520547945,
+          "above": 0.17945205479452056
+        },
+        "C": {
+          "below": 0.9251141552511416,
+          "within": 0.07488584474885844,
+          "above": 0.0
+        }
+      },
+      "bands": {
+        "museum": {
+          "lo": 200,
+          "hi": 600,
+          "below": 0.09285445205479452,
+          "within": 0.6269686073059355,
+          "above": 0.28017694063926935,
+          "share_points_fine": 0.67125
+        },
+        "udi_classic": {
+          "lo": 100,
+          "hi": 2000,
+          "below": 0.020435502283105,
+          "within": 0.9534012557077629,
+          "above": 0.026163242009132427,
+          "share_points_fine": 1.0
+        },
+        "udi_current": {
+          "lo": 100,
+          "hi": 3000,
+          "below": 0.020435502283105,
+          "within": 0.9595176940639277,
+          "above": 0.020046803652968036,
+          "share_points_fine": 1.0
+        },
+        "office_sda": {
+          "lo": 300,
+          "hi": 3000,
+          "below": 0.27394063926940626,
+          "within": 0.7060125570776252,
+          "above": 0.020046803652968036,
+          "share_points_fine": 0.7525
+        },
+        "sensitive_objects": {
+          "lo": 50,
+          "hi": 200,
+          "below": 0.013227739726027395,
+          "within": 0.07962671232876713,
+          "above": 0.907145547945206,
+          "share_points_fine": 0.04
+        }
+      }
+    },
+    "PHX": {
+      "climate_id": "PHX",
+      "name": "Phoenix",
+      "lat": 33.45,
+      "lon": -111.98,
+      "climate": "Phoenix Sky Harbor Intl Ap, USA (33.5 deg)",
+      "n_points": 800,
+      "n_hours": 2190,
+      "band_lo": 200,
+      "band_hi": 600,
+      "skylight_ratio": 0.0338,
+      "glass_ref": 0.78,
+      "glass_low": 0.4,
+      "ref_below": 0.12511700913242,
+      "ref_within": 0.6455793378995438,
+      "ref_above": 0.22930365296803645,
+      "low_below": 0.5302271689497717,
+      "low_within": 0.42799372146118697,
+      "low_above": 0.04177910958904109,
+      "sweep_within_first": 0.6592831050228307,
+      "sweep_within_last": 0.6305422374429225,
+      "sweep_T_first": 0.75,
+      "sweep_T_last": 0.8125,
+      "sweep_below_first": 0.13555936073059344,
+      "sweep_below_last": 0.1102237442922375,
+      "sweep_above_first": 0.20515753424657543,
+      "sweep_above_last": 0.25923401826484044,
+      "sweep_within_abs_change": 0.028740867579908236,
+      "n_glass_steps": 8,
+      "n_sweep_fine": 6,
+      "n_bands": 5,
+      "ref_ambiguity_rate": 0.24346566212691972,
+      "ref_udi_equal_pairs": 51765,
+      "ref_zero_lux_share": 0.01891324200913242,
+      "probes": {
+        "A": {
+          "below": 0.02237442922374429,
+          "within": 0.2684931506849315,
+          "above": 0.7091324200913242
+        },
+        "B": {
+          "below": 0.028767123287671233,
+          "within": 0.828310502283105,
+          "above": 0.14292237442922373
+        },
+        "C": {
+          "below": 0.6205479452054794,
+          "within": 0.37945205479452054,
+          "above": 0.0
+        }
+      },
+      "bands": {
+        "museum": {
+          "lo": 200,
+          "hi": 600,
+          "below": 0.12511700913242,
+          "within": 0.6455793378995438,
+          "above": 0.22930365296803645,
+          "share_points_fine": 0.7475
+        },
+        "udi_classic": {
+          "lo": 100,
+          "hi": 2000,
+          "below": 0.03744235159817353,
+          "within": 0.9426289954337901,
+          "above": 0.01992865296803652,
+          "share_points_fine": 1.0
+        },
+        "udi_current": {
+          "lo": 100,
+          "hi": 3000,
+          "below": 0.03744235159817353,
+          "within": 0.9489897260273975,
+          "above": 0.013567922374429218,
+          "share_points_fine": 1.0
+        },
+        "office_sda": {
+          "lo": 300,
+          "hi": 3000,
+          "below": 0.2884514840182649,
+          "within": 0.6979805936073054,
+          "above": 0.013567922374429218,
+          "share_points_fine": 0.82125
+        },
+        "sensitive_objects": {
+          "lo": 50,
+          "hi": 200,
+          "below": 0.022126141552511417,
+          "within": 0.10299086757990875,
+          "above": 0.8748829908675796,
+          "share_points_fine": 0.01625
+        }
+      }
+    },
+    "SFO": {
+      "climate_id": "SFO",
+      "name": "San Francisco",
+      "lat": 37.62,
+      "lon": -122.4,
+      "climate": "San Francisco Intl Ap, USA (37.6 deg)",
+      "n_points": 800,
+      "n_hours": 2190,
+      "band_lo": 200,
+      "band_hi": 600,
+      "skylight_ratio": 0.0338,
+      "glass_ref": 0.78,
+      "glass_low": 0.4,
+      "ref_below": 0.18682591324200926,
+      "ref_within": 0.6137545662100462,
+      "ref_above": 0.19941952054794515,
+      "low_below": 0.5919874429223744,
+      "low_within": 0.3754788812785384,
+      "low_above": 0.032533675799086746,
+      "sweep_within_first": 0.6193304794520544,
+      "sweep_within_last": 0.6060102739726027,
+      "sweep_T_first": 0.75,
+      "sweep_T_last": 0.8125,
+      "sweep_below_first": 0.20214840182648383,
+      "sweep_below_last": 0.16946289954337904,
+      "sweep_above_first": 0.17852111872146095,
+      "sweep_above_last": 0.22452682648401825,
+      "sweep_within_abs_change": 0.013320205479451785,
+      "n_glass_steps": 8,
+      "n_sweep_fine": 6,
+      "n_bands": 5,
+      "ref_ambiguity_rate": 0.31099793905741685,
+      "ref_udi_equal_pairs": 58711,
+      "ref_zero_lux_share": 0.01190810502283105,
+      "probes": {
+        "A": {
+          "below": 0.0136986301369863,
+          "within": 0.3041095890410959,
+          "above": 0.6821917808219178
+        },
+        "B": {
+          "below": 0.0908675799086758,
+          "within": 0.7853881278538812,
+          "above": 0.12374429223744292
+        },
+        "C": {
+          "below": 0.7442922374429224,
+          "within": 0.2557077625570776,
+          "above": 0.0
+        }
+      },
+      "bands": {
+        "museum": {
+          "lo": 200,
+          "hi": 600,
+          "below": 0.18682591324200926,
+          "within": 0.6137545662100462,
+          "above": 0.19941952054794515,
+          "share_points_fine": 0.7525
+        },
+        "udi_classic": {
+          "lo": 100,
+          "hi": 2000,
+          "below": 0.052061643835616456,
+          "within": 0.9333772831050215,
+          "above": 0.014561073059360725,
+          "share_points_fine": 1.0
+        },
+        "udi_current": {
+          "lo": 100,
+          "hi": 3000,
+          "below": 0.052061643835616456,
+          "within": 0.9380764840182647,
+          "above": 0.009861872146118715,
+          "share_points_fine": 1.0
+        },
+        "office_sda": {
+          "lo": 300,
+          "hi": 3000,
+          "below": 0.36961929223744255,
+          "within": 0.6205188356164385,
+          "above": 0.009861872146118715,
+          "share_points_fine": 0.70875
+        },
+        "sensitive_objects": {
+          "lo": 50,
+          "hi": 200,
+          "below": 0.017884703196347045,
+          "within": 0.1689412100456621,
+          "above": 0.813174086757991,
+          "share_points_fine": 0.0425
+        }
+      }
+    },
+    "OSL": {
+      "climate_id": "OSL",
+      "name": "Oslo",
+      "lat": 60.2064,
+      "lon": 11.08,
+      "climate": "Oslo.AP-Gardermoen, NOR (60.2 deg)",
+      "n_points": 800,
+      "n_hours": 2190,
+      "band_lo": 200,
+      "band_hi": 600,
+      "skylight_ratio": 0.0338,
+      "glass_ref": 0.78,
+      "glass_low": 0.4,
+      "ref_below": 0.5549731735159815,
+      "ref_within": 0.3829748858447487,
+      "ref_above": 0.06205194063926941,
+      "low_below": 0.8353635844748866,
+      "low_within": 0.15816438356164375,
+      "low_above": 0.006472031963470324,
+      "sweep_within_first": 0.37440125570776234,
+      "sweep_within_last": 0.38788184931506875,
+      "sweep_T_first": 0.75,
+      "sweep_T_last": 0.8125,
+      "sweep_below_first": 0.570876712328767,
+      "sweep_below_last": 0.5384857305936066,
+      "sweep_above_first": 0.054722031963470356,
+      "sweep_above_last": 0.07363242009132429,
+      "sweep_within_abs_change": 0.013480593607306413,
+      "n_glass_steps": 8,
+      "n_sweep_fine": 6,
+      "n_bands": 5,
+      "ref_ambiguity_rate": 0.0,
+      "ref_udi_equal_pairs": 107589,
+      "ref_zero_lux_share": 0.006781963470319635,
+      "probes": {
+        "A": {
+          "below": 0.3598173515981735,
+          "within": 0.35205479452054794,
+          "above": 0.28812785388127854
+        },
+        "B": {
+          "below": 0.4831050228310502,
+          "within": 0.482648401826484,
+          "above": 0.03424657534246575
+        },
+        "C": {
+          "below": 0.919634703196347,
+          "within": 0.08036529680365297,
+          "above": 0.0
+        }
+      },
+      "bands": {
+        "museum": {
+          "lo": 200,
+          "hi": 600,
+          "below": 0.5549731735159815,
+          "within": 0.3829748858447487,
+          "above": 0.06205194063926941,
+          "share_points_fine": 0.065
+        },
+        "udi_classic": {
+          "lo": 100,
+          "hi": 2000,
+          "below": 0.3785074200913243,
+          "within": 0.6179600456621007,
+          "above": 0.0035325342465753477,
+          "share_points_fine": 0.88
+        },
+        "udi_current": {
+          "lo": 100,
+          "hi": 3000,
+          "below": 0.3785074200913243,
+          "within": 0.6187037671232878,
+          "above": 0.0027888127853881286,
+          "share_points_fine": 0.88125
+        },
+        "office_sda": {
+          "lo": 300,
+          "hi": 3000,
+          "below": 0.7051204337899546,
+          "within": 0.29209075342465746,
+          "above": 0.0027888127853881286,
+          "share_points_fine": 0.11375
+        },
+        "sensitive_objects": {
+          "lo": 50,
+          "hi": 200,
+          "below": 0.23691552511415506,
+          "within": 0.3180576484018264,
+          "above": 0.44502682648401864,
+          "share_points_fine": 0.01125
+        }
+      }
+    }
+  },
+  "range": {
+    "band_hi": {
+      "lo": 600.0,
+      "hi": 600.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "band_lo": {
+      "lo": 200.0,
+      "hi": 200.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_museum_above": {
+      "lo": 0.06205194063926941,
+      "hi": 0.28017694063926935,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_museum_below": {
+      "lo": 0.09285445205479452,
+      "hi": 0.5549731735159815,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "bands_museum_hi": {
+      "lo": 600.0,
+      "hi": 600.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_museum_lo": {
+      "lo": 200.0,
+      "hi": 200.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_museum_share_points_fine": {
+      "lo": 0.065,
+      "hi": 0.7525,
+      "lo_name": "Oslo",
+      "hi_name": "San Francisco"
+    },
+    "bands_museum_within": {
+      "lo": 0.3829748858447487,
+      "hi": 0.6455793378995438,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    },
+    "bands_office_sda_above": {
+      "lo": 0.0027888127853881286,
+      "hi": 0.020046803652968036,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_office_sda_below": {
+      "lo": 0.27394063926940626,
+      "hi": 0.7051204337899546,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "bands_office_sda_hi": {
+      "lo": 3000.0,
+      "hi": 3000.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_office_sda_lo": {
+      "lo": 300.0,
+      "hi": 300.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_office_sda_share_points_fine": {
+      "lo": 0.11375,
+      "hi": 0.82125,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    },
+    "bands_office_sda_within": {
+      "lo": 0.29209075342465746,
+      "hi": 0.7060125570776252,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_sensitive_objects_above": {
+      "lo": 0.44502682648401864,
+      "hi": 0.907145547945206,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_sensitive_objects_below": {
+      "lo": 0.013227739726027395,
+      "hi": 0.23691552511415506,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "bands_sensitive_objects_hi": {
+      "lo": 200.0,
+      "hi": 200.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_sensitive_objects_lo": {
+      "lo": 50.0,
+      "hi": 50.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_sensitive_objects_share_points_fine": {
+      "lo": 0.01125,
+      "hi": 0.0425,
+      "lo_name": "Oslo",
+      "hi_name": "San Francisco"
+    },
+    "bands_sensitive_objects_within": {
+      "lo": 0.07962671232876713,
+      "hi": 0.3180576484018264,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "bands_udi_classic_above": {
+      "lo": 0.0035325342465753477,
+      "hi": 0.026163242009132427,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_classic_below": {
+      "lo": 0.020435502283105,
+      "hi": 0.3785074200913243,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "bands_udi_classic_hi": {
+      "lo": 2000.0,
+      "hi": 2000.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_classic_lo": {
+      "lo": 100.0,
+      "hi": 100.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_classic_share_points_fine": {
+      "lo": 0.88,
+      "hi": 1.0,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_classic_within": {
+      "lo": 0.6179600456621007,
+      "hi": 0.9534012557077629,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_current_above": {
+      "lo": 0.0027888127853881286,
+      "hi": 0.020046803652968036,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_current_below": {
+      "lo": 0.020435502283105,
+      "hi": 0.3785074200913243,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "bands_udi_current_hi": {
+      "lo": 3000.0,
+      "hi": 3000.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_current_lo": {
+      "lo": 100.0,
+      "hi": 100.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_current_share_points_fine": {
+      "lo": 0.88125,
+      "hi": 1.0,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "bands_udi_current_within": {
+      "lo": 0.6187037671232878,
+      "hi": 0.9595176940639277,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "glass_low": {
+      "lo": 0.4,
+      "hi": 0.4,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "glass_ref": {
+      "lo": 0.78,
+      "hi": 0.78,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "lat": {
+      "lo": 1.3678,
+      "hi": 60.2064,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "lon": {
+      "lo": -122.4,
+      "hi": 103.9826,
+      "lo_name": "San Francisco",
+      "hi_name": "Singapore"
+    },
+    "low_above": {
+      "lo": 0.006472031963470324,
+      "hi": 0.05697659817351603,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "low_below": {
+      "lo": 0.4910405251141553,
+      "hi": 0.8353635844748866,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "low_within": {
+      "lo": 0.15816438356164375,
+      "hi": 0.45198287671232906,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "n_bands": {
+      "lo": 5.0,
+      "hi": 5.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "n_glass_steps": {
+      "lo": 8.0,
+      "hi": 8.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "n_hours": {
+      "lo": 2190.0,
+      "hi": 2190.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "n_points": {
+      "lo": 800.0,
+      "hi": 800.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "n_sweep_fine": {
+      "lo": 6.0,
+      "hi": 6.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "probes_A_above": {
+      "lo": 0.28812785388127854,
+      "hi": 0.9255707762557077,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "probes_A_below": {
+      "lo": 0.0027397260273972603,
+      "hi": 0.3598173515981735,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "probes_A_within": {
+      "lo": 0.07168949771689498,
+      "hi": 0.35205479452054794,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "probes_B_above": {
+      "lo": 0.03424657534246575,
+      "hi": 0.17945205479452056,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "probes_B_below": {
+      "lo": 0.015068493150684932,
+      "hi": 0.4831050228310502,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "probes_B_within": {
+      "lo": 0.482648401826484,
+      "hi": 0.828310502283105,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    },
+    "probes_C_above": {
+      "lo": 0.0,
+      "hi": 0.0,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "probes_C_below": {
+      "lo": 0.6205479452054794,
+      "hi": 0.9251141552511416,
+      "lo_name": "Phoenix",
+      "hi_name": "Singapore"
+    },
+    "probes_C_within": {
+      "lo": 0.07488584474885844,
+      "hi": 0.37945205479452054,
+      "lo_name": "Singapore",
+      "hi_name": "Phoenix"
+    },
+    "ref_above": {
+      "lo": 0.06205194063926941,
+      "hi": 0.28017694063926935,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "ref_ambiguity_rate": {
+      "lo": 0.0,
+      "hi": 0.31099793905741685,
+      "lo_name": "Oslo",
+      "hi_name": "San Francisco"
+    },
+    "ref_below": {
+      "lo": 0.09285445205479452,
+      "hi": 0.5549731735159815,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "ref_udi_equal_pairs": {
+      "lo": 51765.0,
+      "hi": 107589.0,
+      "lo_name": "Phoenix",
+      "hi_name": "Oslo"
+    },
+    "ref_within": {
+      "lo": 0.3829748858447487,
+      "hi": 0.6455793378995438,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    },
+    "ref_zero_lux_share": {
+      "lo": 0.006781963470319635,
+      "hi": 0.01891324200913242,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    },
+    "skylight_ratio": {
+      "lo": 0.0338,
+      "hi": 0.0338,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "sweep_T_first": {
+      "lo": 0.75,
+      "hi": 0.75,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "sweep_T_last": {
+      "lo": 0.8125,
+      "hi": 0.8125,
+      "lo_name": "Singapore",
+      "hi_name": "Singapore"
+    },
+    "sweep_above_first": {
+      "lo": 0.054722031963470356,
+      "hi": 0.2562619863013699,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "sweep_above_last": {
+      "lo": 0.07363242009132429,
+      "hi": 0.309740296803653,
+      "lo_name": "Oslo",
+      "hi_name": "Singapore"
+    },
+    "sweep_below_first": {
+      "lo": 0.10268607305936085,
+      "hi": 0.570876712328767,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "sweep_below_last": {
+      "lo": 0.07942579908675801,
+      "hi": 0.5384857305936066,
+      "lo_name": "Singapore",
+      "hi_name": "Oslo"
+    },
+    "sweep_within_abs_change": {
+      "lo": 0.013320205479451785,
+      "hi": 0.030218036529679915,
+      "lo_name": "San Francisco",
+      "hi_name": "Singapore"
+    },
+    "sweep_within_first": {
+      "lo": 0.37440125570776234,
+      "hi": 0.6592831050228307,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    },
+    "sweep_within_last": {
+      "lo": 0.38788184931506875,
+      "hi": 0.6305422374429225,
+      "lo_name": "Oslo",
+      "hi_name": "Phoenix"
+    }
+  },
+  "model": {
+    "width": 10.0,
+    "length": 20.0,
+    "height": 5.0,
+    "n_skylights": 3,
+    "skylight_w": 1.5,
+    "skylight_l": 1.5,
+    "well_depth": 1.0,
+    "refl": {
+      "floor": 0.2,
+      "walls": 0.5,
+      "ceiling": 0.7,
+      "well": 0.7
+    },
+    "grid_height": 0.75,
+    "grid_spacing": 0.5,
+    "analysis_start": 10,
+    "analysis_end": 16,
+    "amb_udi_tol": 0.05,
+    "amb_balance_gap": 1.0,
+    "dominant_threshold": 0.5,
+    "rad_total": {
+      "ab": 8,
+      "ad": 32768,
+      "lw": 1e-05,
+      "aa": 0.0
+    },
+    "rad_direct_sky": {
+      "ab": 1,
+      "ad": 2048,
+      "lw": 0.0001,
+      "aa": 0.0
+    },
+    "room_rotation_deg": 0,
+    "probes": {
+      "A": {
+        "x": 5.0,
+        "y": 10.0
+      },
+      "B": {
+        "x": 2.5,
+        "y": 7.0
+      },
+      "C": {
+        "x": 0.25,
+        "y": 0.25
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+# UDI split study. Units: metres, lux, hours. Definitions: docs/methods.md.
+
+study:
+  name: udi-split
+  runs_dir: runs
+  # Text stamped on every figure and on the paper while not null.
+  provisional: null
+
+weather:
+  # The paper's four climates, applied to the same ray-traced coefficients. Only the SFO file is in the
+  # repository; download the others from `url` (unzip the .zip files) into data/weather/.
+  climates:
+    - {id: SIN, name: Singapore, file: SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw,
+       url: "https://climate.onebuilding.org/WMO_Region_5_Southwest_Pacific/SGP_Singapore/SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.zip"}
+    - {id: PHX, name: Phoenix, file: USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw,
+       url: "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw"}
+    - {id: SFO, name: San Francisco, file: USA_CA_San.Francisco.Intl.AP.724940_TMY3.epw,
+       url: "https://raw.githubusercontent.com/NREL/EnergyPlus/develop/weather/USA_CA_San.Francisco.Intl.AP.724940_TMY3.epw"}
+    - {id: OSL, name: Oslo, file: NOR_AK_Oslo.AP-Gardermoen.013840_TMYx.2009-2023.epw,
+       url: "https://climate.onebuilding.org/WMO_Region_6_Europe/NOR_Norway/AK_Akershus/NOR_AK_Oslo.AP-Gardermoen.013840_TMYx.2009-2023.zip"}
+  # Climate for the single-climate figures and the headline numbers.
+  reference: SFO
+  room_rotation_deg: 0        # clockwise angle of the room's +Y axis from true north
+
+analysis_hours:               # 10:00-16:00 local standard time, every day -> 6 h x 365 = 2,190 h
+  start_hour: 10
+  end_hour: 16
+
+band: [200, 600]              # useful band (lux): a conservation band
+
+room:                         # a generic top-lit sample room
+  width: 10.0                 # x
+  length: 20.0                # y
+  height: 5.0
+  skylights:                  # centre (x, y), size (w along x, l along y)
+    - {cx: 5.0, cy: 4.0, w: 1.5, l: 1.5}
+    - {cx: 5.0, cy: 10.0, w: 1.5, l: 1.5}
+    - {cx: 5.0, cy: 16.0, w: 1.5, l: 1.5}
+  well_depth: 1.0             # skylight well, m
+  reflectance: {floor: 0.2, walls: 0.5, ceiling: 0.7, well: 0.7}
+  grid: {height: 0.75, spacing: 0.5, offset: 0.25}  # 20 x 40 = 800 points
+  probes:
+    A: {x: 5.0, y: 10.0, label: under a skylight}
+    B: {x: 2.5, y: 7.0, label: between skylights}
+    C: {x: 0.25, y: 0.25, label: corner}
+
+experiments:
+  glass_sweep_fine: [0.75, 0.7625, 0.775, 0.7875, 0.80, 0.8125]   # fine sweep of glazing options
+  glass_reference: 0.78                                           # reference glass
+  glass_low: 0.40                                                 # contrast case
+  bands:                                                          # band sensitivity
+    museum: [200, 600]
+    udi_classic: [100, 2000]
+    udi_current: [100, 3000]
+    office_sda: [300, 3000]
+    sensitive_objects: [50, 200]
+  band_labels:                                                    # figure and table labels
+    museum: Museum (study band)
+    udi_classic: UDI, original
+    udi_current: UDI, revised
+    office_sda: Office task
+    sensitive_objects: Light-sensitive objects
+
+colour:
+  # Ternary key: below -> cyan, within -> white, above -> red, linear blend.
+  below: [0.0, 1.0, 1.0]
+  within: [1.0, 1.0, 1.0]
+  above: [1.0, 0.0, 0.0]
+  space: srgb               # srgb (linear barycentric blend) | oklab
+
+diagnostics:
+  ambiguity: {udi_tol: 0.05, balance_gap: 1.0}   # pairs with ~equal UDI that fail in opposite directions
+  dominant_threshold: 0.5
+
+radiance:
+  total: {ab: 8, ad: 32768, lw: 1.0e-5, aa: 0.0}   # convergence: docs/validation.md
+  direct_sky: {ab: 1, ad: 2048, lw: 1.0e-4, aa: 0.0}
+  direct_sun: {ab: 0, dc: 1, dt: 0, dj: 0, st: 0, lr: 0}
+
+smoke:
+  radiance:
+    total: {ab: 2, ad: 256, lw: 4.0e-3}
+    direct_sky: {ab: 1, ad: 256, lw: 4.0e-3}
+  room: {grid: {spacing: 1.0, offset: 0.5}}
+  experiments: {glass_sweep_fine: [0.75, 0.8125]}

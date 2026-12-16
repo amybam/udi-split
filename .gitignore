@@ -1,0 +1,10 @@
+runs/
+runs_smoke/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.oct
+data/weather/*.epw
+!data/weather/USA_CA_San.Francisco.Intl.AP.724940_TMY3.epw
