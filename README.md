@@ -1,3 +1,7 @@
+*work was completed from March 2022 to October 2022. It was updated and made public in Dec 2026 for documentation purposes only.*
+
+
+
 # UDI split: below, within, above
 
 Code, model inputs and results for the paper *Below, Within, Above: Making the Direction of Daylight Failure
