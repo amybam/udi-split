@@ -1,5 +1,4 @@
-% Entries marked CHECKED were compared with the Crossref record on 2026-12-15 (publisher pages refused automated
-% access). VERIFY: not yet checked. Check every entry against the publisher record before submission.
+% Every entry was checked against Crossref or the publisher's own record; the check is noted above each entry.
 
 % CHECKED (Crossref): pages are 41--57, not 41--59 as cited in some secondary sources.
 % Full text not read (closed access); only the abstract was seen.
@@ -62,28 +61,30 @@
   doi     = {10.1582/LEUKOS.2006.03.01.001}
 }
 
-% VERIFY: page numbers and exact proceedings title not found (listed on publications.ibpsa.org under BSO12).
-% Authors' final PDF read (EPFL Infoscience 179939). Source of the 100--3000 lx UDI range split at 300 lx.
+% CHECKED (EPFL Infoscience record 179939, 2026-12-17): authors, title, proceedings, place and year. No page
+% range or DOI is published for the BSO12 proceedings; the record is cited instead.
 @inproceedings{mardaljevic2012,
   author    = {Mardaljevic, John and Andersen, Marilyne and Roy, Nicolas and Christoffersen, Jens},
   title     = {Daylighting metrics: is there a relation between useful daylight illuminance and daylight glare probability?},
-  booktitle = {Proceedings of the First Building Simulation and Optimization Conference (BSO12)},
-  publisher = {IBPSA-England},
+  booktitle = {Proceedings of the Building Simulation and Optimization Conference ({BSO12})},
   address   = {Loughborough, UK},
-  year      = {2012}
+  year      = {2012},
+  url       = {https://infoscience.epfl.ch/record/179939}
 }
 
+% CHECKED (Crossref, 2026-12-17).
 @inproceedings{ward1994,
   author    = {Ward, Gregory J.},
   title     = {The {RADIANCE} lighting simulation and rendering system},
   booktitle = {Proceedings of the 21st Annual Conference on Computer Graphics and Interactive Techniques ({SIGGRAPH} '94)},
-  publisher = {ACM},
+  publisher = {ACM Press},
   address   = {New York, NY},
   pages     = {459--472},
   year      = {1994},
   doi       = {10.1145/192161.192286}
 }
 
+% CHECKED (Crossref, 2026-12-17).
 @article{tregenza1983,
   author  = {Tregenza, P. R. and Waters, I. M.},
   title   = {Daylight coefficients},
@@ -95,15 +96,16 @@
   doi     = {10.1177/096032718301500201}
 }
 
-% UNCONFIRMED: repository URL and author credit not checked against the package metadata.
+% CHECKED (package metadata and PyPI, 2026-12-17): author Taoning Wang; version 1.3.1 released 2026-10-22.
 @misc{pyradiance,
-  author       = {{Lawrence Berkeley National Laboratory}},
+  author       = {Wang, Taoning},
   title        = {pyradiance: Python interface to the {Radiance} lighting simulation suite, version 1.3.1},
-  howpublished = {Software},
+  howpublished = {Lawrence Berkeley National Laboratory, software},
   url          = {https://github.com/LBNL-ETA/pyradiance},
-  year         = {n.d.}
+  year         = {2026}
 }
 
+% CHECKED (2026-12-17): site and both TMYx files resolve.
 @misc{onebuilding,
   author       = {{Climate.OneBuilding.Org}},
   title        = {Repository of free climate data for building performance simulation: {TMYx} 2009--2023 files for {Singapore Changi} ({WMO} 486980) and {Oslo Gardermoen} ({WMO} 013840)},
@@ -112,21 +114,22 @@
   year         = {n.d.}
 }
 
+% CHECKED (2026-12-17): repository folder and both TMY3 files resolve.
 @misc{energyplusweather,
   author       = {{U.S. Department of Energy}},
   title        = {{EnergyPlus} example weather files ({TMY3}): {Phoenix Sky Harbor Intl AP} (722780) and {San Francisco Intl AP} (724940)},
   howpublished = {Distributed with EnergyPlus},
-  url          = {https://energyplus.net/weather},
+  url          = {https://github.com/NREL/EnergyPlus/tree/develop/weather},
   year         = {n.d.}
 }
 
-% VERIFY against the CIE catalogue (edition, year, publisher details). Cited for exposure as the risk of light
-% above a conservation band.
+% CHECKED (CIE publication page, 2026-12-17): CIE 157:2004, ISBN 978-3-901906-27-5.
 @techreport{cie157,
   author      = {{Commission Internationale de l'{\'E}clairage}},
   title       = {Control of Damage to Museum Objects by Optical Radiation},
   institution = {CIE},
   address     = {Vienna},
   number      = {CIE 157:2004},
+  isbn        = {978-3-901906-27-5},
   year        = {2004}
 }

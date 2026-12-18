@@ -5,7 +5,7 @@
 # UDI split: below, within, above
 
 Code, model inputs and results for the paper *Below, Within, Above: Making the Direction of Daylight Failure
-Visible in Useful Daylight Illuminance* (working draft).
+Visible in Useful Daylight Illuminance*.
 
 Useful Daylight Illuminance (UDI) reports, for each point, the share of analysis hours in which daylight falls
 within a useful band. This study keeps the hours below and above the band as separate shares, so each point
